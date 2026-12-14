@@ -1,0 +1,11 @@
+# Local agent/memory metadata (keep out of public portfolio repo)
+.agents/
+.gortex/
+AGENTS.md
+MEMORY_HANDOFF.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

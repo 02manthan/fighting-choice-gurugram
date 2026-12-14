@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fighting Choice Gurugram | MMA, Muay Thai, Boxing &amp; Taekwondo — Free Trial</title>
+    <meta
+      name="description"
+      content="Train MMA, Muay Thai, Boxing, Kickboxing, BJJ &amp; Taekwondo in Gurugram (Sector 110 New Palam Vihar &amp; Sector 28). Book a Free Trial Class directly on WhatsApp."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/theme.css?v=2" />
+  </head>
+  <body>
+    <!-- Fixed Main Header Shell (Sits Outside #smooth-wrapper for ScrollSmoother Compatibility) -->
+    <div class="main-header-shell" id="mainHeaderShell">
+      <div class="preview-banner" id="previewBanner" role="status">
+        <div class="container preview-banner-inner">
+          <span class="preview-pill">CONCEPT PREVIEW</span>
+          <p id="previewBannerText">
+            Built for Fighting Choice Gurugram — sample timings &amp; concept imagery pending branch approval.
+          </p>
+          <button
+            type="button"
+            class="preview-close"
+            id="dismissBannerBtn"
+            aria-label="Dismiss concept preview banner"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+          <a href="#top" class="brand-lockup" aria-label="Fighting Choice Gurugram Home">
+            <span class="brand-mark" aria-hidden="true">FC</span>
+            <span class="brand-text">
+              <strong>FIGHTING CHOICE</strong>
+              <small>GURUGRAM &bull; SEC 110 &amp; SEC 28</small>
+            </span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#disciplines">Disciplines</a>
+            <a href="#branches">Branches</a>
+            <a href="#plans">Membership</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="#trial" class="btn btn-primary btn-sm">Book Free Trial</a>
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileDrawer"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+          <nav aria-label="Mobile navigation">
+            <a href="#disciplines" class="drawer-link">01–06 Disciplines</a>
+            <a href="#branches" class="drawer-link">Gurugram Centres (Sec 110 &amp; 28)</a>
+            <a href="#plans" class="drawer-link">Membership Plans</a>
+            <a href="#faq" class="drawer-link">Beginner FAQ</a>
+            <a href="#trial" class="btn btn-primary drawer-cta">Book Free Trial Class</a>
+          </nav>
+        </div>
+      </header>
+    </div>
+
+    <!-- Swapped Discipline Header Bar (Becomes Top Header Inside #disciplines) -->
+    <div
+      class="discipline-header-bar"
+      id="disciplineHeaderBar"
+      aria-label="Discipline navigation header"
+      aria-hidden="true"
+    >
+      <div class="container discipline-header-inner">
+        <a href="#top" class="discipline-mini-brand" aria-label="Back to top">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">FC</span>
+          <span class="scroll-progress-readout" id="scrollProgressReadout">01 / 06</span>
+        </a>
+
+        <div
+          class="sticky-pills"
+          id="stickyDisciplinePills"
+          role="tablist"
+          aria-label="Jump to discipline"
+        ></div>
+
+        <a href="#trial" class="btn btn-primary btn-sm discipline-bar-cta">Free Trial</a>
+      </div>
+      <div class="discipline-bar-progress-track" aria-hidden="true">
+        <div class="discipline-bar-progress-fill" id="disciplineProgressFill"></div>
+      </div>
+    </div>
+
+    <!-- Fixed Vertical Side Timeline (Active Only Inside #disciplines, Visible on Phone & Desktop) -->
+    <nav
+      class="side-timeline"
+      id="sideTimeline"
+      aria-label="Discipline timeline flow"
+      aria-hidden="true"
+    >
+      <div class="side-timeline-rail" aria-hidden="true">
+        <div class="side-timeline-fill" id="sideTimelineFill"></div>
+      </div>
+      <ol class="side-timeline-list" id="sideTimelineList"></ol>
+    </nav>
+
+    <!-- ScrollSmoother Wrapper -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main id="top">
+          <!-- Hero Section -->
+          <section class="hero" aria-labelledby="heroHeading">
+            <div class="hero-media">
+              <img
+                id="heroBgImage"
+                src="./assets/mma-hero.jpg"
+                alt="Fighting Choice Gurugram MMA training arena"
+                loading="eager"
+              />
+              <div class="hero-scrim"></div>
+            </div>
+
+            <div class="container">
+              <div class="hero-content">
+                <div class="hero-eyebrow" id="heroBadge">Sector 110 &amp; Sector 28 &bull; Gurugram</div>
+                <h1 id="heroHeading">Train Real Combat in Gurugram.</h1>
+                <p class="hero-subtitle" id="heroSubheadline">
+                  MMA, Muay Thai, Boxing, Kickboxing, BJJ &amp; Taekwondo — structured coaching for adults, kids, and fitness goals across Sector 110 &amp; Sector 28.
+                </p>
+
+                <div class="hero-branch-chips" aria-label="Gurugram branches">
+                  <a href="#branches" class="branch-chip" data-select-branch="sec-110">
+                    <span class="dot"></span> Sector 110 (Dwarka Expy)
+                  </a>
+                  <a href="#branches" class="branch-chip" data-select-branch="sec-28">
+                    <span class="dot"></span> Sector 28 (Central Gurugram)
+                  </a>
+                </div>
+
+                <div class="hero-cta-row">
+                  <a href="#trial" class="btn btn-primary btn-lg">Book 1 Free Trial Class</a>
+                  <a href="#disciplines" class="btn btn-ghost btn-lg">Explore Disciplines &darr;</a>
+                </div>
+
+                <div class="hero-trust-strip">
+                  <div>
+                    <strong>6 Disciplines</strong>
+                    <span>Striking, Grappling &amp; Youth</span>
+                  </div>
+                  <div>
+                    <strong>2 Gurugram Centres</strong>
+                    <span>Sector 110 &amp; Sector 28</span>
+                  </div>
+                  <div>
+                    <strong>Beginner Friendly</strong>
+                    <span>Zero prior experience needed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Center-Focused Full-Viewport Discipline Scroll Showcase -->
+          <section id="disciplines" class="disciplines-section" aria-labelledby="disciplinesHeading">
+            <h2 id="disciplinesHeading" class="sr-only">Combat Sports Disciplines Showcase</h2>
+            <div class="disciplines-deck" id="disciplineChapters"></div>
+          </section>
+
+          <!-- Gurugram Branches Section -->
+          <section id="branches" class="section-block branches-section" aria-labelledby="branchesHeading">
+            <div class="container">
+              <div class="section-header-row">
+                <div>
+                  <span class="section-kicker">Two Centres Across Gurugram</span>
+                  <h2 id="branchesHeading">Choose Your Nearest Gurugram Academy</h2>
+                </div>
+                <div class="branch-tabs" id="branchTabs" role="tablist" aria-label="Gurugram branch selector"></div>
+              </div>
+
+              <div class="branch-stage" id="branchStage"></div>
+            </div>
+          </section>
+
+          <!-- Membership Plans Section -->
+          <section id="plans" class="section-block plans-section" aria-labelledby="plansHeading">
+            <div class="container">
+              <div class="section-header-center">
+                <span class="section-kicker">Transparent Membership Structure</span>
+                <h2 id="plansHeading">Try 1 Free Class First. Pick a Plan When Ready.</h2>
+                <p>
+                  Public group-class rates referenced from Fighting Choice&apos;s online store. Confirm current Gurugram branch promotions during your trial.
+                </p>
+              </div>
+
+              <div class="plans-grid" id="plansGrid"></div>
+            </div>
+          </section>
+
+          <!-- Interactive Free Trial Builder -> WhatsApp Funnel -->
+          <section id="trial" class="section-block trial-section" aria-labelledby="trialHeading">
+            <div class="container trial-grid">
+              <div class="trial-builder-card">
+                <span class="section-kicker">60-Second Trial Booking</span>
+                <h2 id="trialHeading">Lock In Your Free Trial Class</h2>
+                <p class="trial-sub">
+                  Tap your choices below. It formats one clean WhatsApp message straight to the Gurugram team—no long forms or spam calls.
+                </p>
+
+                <div class="builder-group">
+                  <label class="builder-label">1. Who is training?</label>
+                  <div class="option-pills" id="audienceOptions"></div>
+                </div>
+
+                <div class="builder-group">
+                  <label class="builder-label">2. Preferred discipline</label>
+                  <div class="option-pills" id="disciplineOptions"></div>
+                </div>
+
+                <div class="builder-group">
+                  <label class="builder-label">3. Gurugram centre</label>
+                  <div class="option-pills" id="branchOptions"></div>
+                </div>
+
+                <div class="builder-group">
+                  <label class="builder-label">4. Preferred slot</label>
+                  <div class="option-pills" id="slotOptions"></div>
+                </div>
+
+                <div class="builder-group">
+                  <label class="builder-label" for="visitorName">5. Your first name (optional)</label>
+                  <input
+                    type="text"
+                    id="visitorName"
+                    class="text-input"
+                    placeholder="e.g., Arjun"
+                    maxlength="40"
+                    autocomplete="given-name"
+                  />
+                </div>
+              </div>
+
+              <!-- Live WhatsApp Message Output Preview -->
+              <div class="trial-preview-card">
+                <div class="whatsapp-preview-header">
+                  <span class="wa-badge">WhatsApp Ready Lead</span>
+                  <span class="wa-number" id="waTargetDisplay">+91 81013 13713</span>
+                </div>
+
+                <p class="wa-helper-note">
+                  Live preview of the exact structured message sent when a prospective member taps Book:
+                </p>
+
+                <div class="availability-alert" id="availabilityAlert" hidden></div>
+
+                <div class="wa-bubble" id="whatsappMessagePreview"></div>
+
+                <div class="wa-actions">
+                  <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-whatsapp btn-lg"
+                    id="whatsappSendLink"
+                  >
+                    Open in WhatsApp &rarr;
+                  </a>
+                  <button type="button" class="btn btn-ghost" id="copyMessageBtn">
+                    Copy Message Text
+                  </button>
+                </div>
+                <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Beginner FAQ Accordion -->
+          <section id="faq" class="section-block faq-section" aria-labelledby="faqHeading">
+            <div class="container faq-container">
+              <div class="section-header-center">
+                <span class="section-kicker">Before Your First Class</span>
+                <h2 id="faqHeading">Common Questions From First-Timers</h2>
+              </div>
+              <div class="faq-list" id="faqList"></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Clean Footer -->
+        <footer class="site-footer">
+          <div class="container footer-inner">
+            <div>
+              <strong class="footer-brand">FIGHTING CHOICE &bull; GURUGRAM</strong>
+              <p class="footer-note">
+                Sector 110 (New Palam Vihar) &amp; Sector 28 &bull; Concept redesign preview built for fast mobile trial conversion.
+              </p>
+            </div>
+            <div class="footer-links">
+              <a href="#disciplines">Disciplines</a>
+              <a href="#branches">Locations</a>
+              <a href="#plans">Membership</a>
+              <a href="#trial">Book Trial</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Floating Quick Trial Action (Mobile Thumb Reach) -->
+    <a href="#trial" class="floating-trial-pill" id="floatingTrialPill">
+      Free Trial &bull; Book
+    </a>
+
+    <!-- GSAP + ScrollTrigger + ScrollSmoother + SplitText (Progressive Enhancement) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollSmoother.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+    <script type="module" src="./src/app.js?v=2"></script>
+  </body>
+</html>
