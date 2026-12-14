@@ -424,8 +424,9 @@ button {
   }
 }
 
-/* Fixed Vertical Side Timeline (Active Only Inside #disciplines) */
+/* Fixed Vertical Side Timeline (Desktop Only, Active Only Inside #disciplines) */
 .side-timeline {
+  display: none;
   position: fixed;
   left: 10px;
   top: 54%;
@@ -446,6 +447,7 @@ button {
 
 @media (min-width: 1080px) {
   .side-timeline {
+    display: block;
     left: max(18px, calc((100vw - var(--container-max)) / 2 - 10px));
     top: 52%;
   }
@@ -770,16 +772,6 @@ h2 {
   align-items: center;
   padding: 0.5rem 0;
   will-change: transform, opacity;
-}
-
-.discipline-chapter .container {
-  padding-left: 36px;
-}
-
-@media (min-width: 640px) {
-  .discipline-chapter .container {
-    padding-left: 44px;
-  }
 }
 
 @media (min-width: 1080px) {

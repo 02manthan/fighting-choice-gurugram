@@ -585,7 +585,33 @@ function syncHeroTopSpacing() {
   document.documentElement.style.setProperty("--chrome-height", `${shell.offsetHeight}px`);
 }
 
+function syncDisciplineChromeFromBounds(disciplinesSection, branchesSection) {
+  if (!disciplinesSection) return;
+  const dRect = disciplinesSection.getBoundingClientRect();
+  const bRect = branchesSection ? branchesSection.getBoundingClientRect() : null;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+
+  const isHeaderActive = dRect.top <= vh * 0.28 && (!bRect || bRect.top > vh * 0.38);
+  const isTimelineVisible =
+    window.innerWidth >= 1080 &&
+    dRect.top <= vh * 0.38 &&
+    (!bRect || bRect.top > vh * 0.78);
+
+  toggleDisciplineHeader(isHeaderActive);
+  toggleSideTimeline(isTimelineVisible);
+
+  const totalSpan = Math.max(1, dRect.height - vh * 0.25);
+  const rawProgress = (vh * 0.28 - dRect.top) / totalSpan;
+  const pct = (Math.max(0, Math.min(1, rawProgress)) * 100).toFixed(1);
+
+  const headerProgressFill = document.getElementById("disciplineProgressFill");
+  const sideTimelineFill = document.getElementById("sideTimelineFill");
+  if (headerProgressFill) headerProgressFill.style.width = `${pct}%`;
+  if (sideTimelineFill) sideTimelineFill.style.height = `${pct}%`;
+}
+
 function setupFallbackMode(chapters, disciplinesSection) {
+  const branchesSection = document.getElementById("branches");
   const chapterObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -599,13 +625,10 @@ function setupFallbackMode(chapters, disciplinesSection) {
   );
   chapters.forEach((ch) => chapterObserver.observe(ch));
 
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => toggleDisciplineChrome(entry.isIntersecting));
-    },
-    { threshold: 0.08 }
-  );
-  if (disciplinesSection) sectionObserver.observe(disciplinesSection);
+  const onSync = () => syncDisciplineChromeFromBounds(disciplinesSection, branchesSection);
+  window.addEventListener("scroll", onSync, { passive: true });
+  window.addEventListener("resize", onSync, { passive: true });
+  onSync();
 }
 
 function setupGsapExperience(chapters, disciplinesSection) {
@@ -655,48 +678,15 @@ function setupGsapExperience(chapters, disciplinesSection) {
     },
   });
 
-  // 2. Separate Triggers for Swapped Header vs Side Timeline (Prevents Overlap With Next Section)
+  // 2. Live Bounds Sync for Swapped Header & Desktop Side Timeline (Zero Overlap Guarantee)
   const total = chapters.length;
-  const headerProgressFill = document.getElementById("disciplineProgressFill");
-  const sideTimelineFill = document.getElementById("sideTimelineFill");
   const branchesSection = document.getElementById("branches");
 
   if (disciplinesSection && total > 1) {
-    ScrollTrigger.create({
-      trigger: disciplinesSection,
-      start: "top 28%",
-      end: "bottom 32%",
-      onToggle: (self) => toggleDisciplineHeader(self.isActive),
-      onUpdate: (self) => {
-        const pct = (self.progress * 100).toFixed(1);
-        if (headerProgressFill) headerProgressFill.style.width = `${pct}%`;
-      },
-    });
-
-    // Side timeline hides cleanly before #branches enters the middle-left screen zone
-    const timelineTrigger = ScrollTrigger.create({
-      trigger: disciplinesSection,
-      start: "top 38%",
-      end: "bottom 68%",
-      onToggle: (self) => toggleSideTimeline(self.isActive),
-      onUpdate: (self) => {
-        if (sideTimelineFill) {
-          sideTimelineFill.style.height = `${(self.progress * 100).toFixed(1)}%`;
-        }
-      },
-    });
-
-    // Fail-safe: force-hide #sideTimeline whenever #branches or below is in view
-    if (branchesSection) {
-      ScrollTrigger.create({
-        trigger: branchesSection,
-        start: "top 72%",
-        end: "max",
-        onEnter: () => toggleSideTimeline(false),
-        onEnterBack: () => toggleSideTimeline(false),
-        onLeaveBack: () => toggleSideTimeline(timelineTrigger.isActive),
-      });
-    }
+    const onBoundsSync = () => syncDisciplineChromeFromBounds(disciplinesSection, branchesSection);
+    gsap.ticker.add(onBoundsSync);
+    window.addEventListener("resize", onBoundsSync, { passive: true });
+    onBoundsSync();
   }
 
   // 3. Per-Chapter Sync + Directional GSAP Card Swipe-In & Element Choreography
