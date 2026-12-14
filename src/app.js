@@ -558,7 +558,9 @@ function scrollToTargetSmoothly(target) {
       smootherInstance.scrollTo(0, true);
       return;
     }
-    const align = el.id === "disciplines" ? "top top" : "top 82px";
+    let align = "top 82px";
+    if (el.id === "disciplines") align = "top top";
+    else if (el.classList.contains("discipline-chapter")) align = "center center";
     smootherInstance.scrollTo(el, true, align);
     return;
   }
@@ -567,7 +569,8 @@ function scrollToTargetSmoothly(target) {
     return;
   }
   const el = typeof target === "string" ? document.querySelector(target) : target;
-  el?.scrollIntoView({ behavior: "smooth" });
+  const block = el?.classList.contains("discipline-chapter") ? "center" : "start";
+  el?.scrollIntoView({ behavior: "smooth", block });
 }
 
 function jumpToDiscipline(index) {
@@ -575,6 +578,7 @@ function jumpToDiscipline(index) {
   const clamped = Math.max(0, Math.min(index, total - 1));
   const chapter = document.querySelector(`[data-chapter-index="${clamped}"]`);
   if (chapter) {
+    setActiveChapterIndicator(clamped, total);
     scrollToTargetSmoothly(chapter);
   }
 }
