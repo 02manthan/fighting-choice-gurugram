@@ -267,7 +267,7 @@ function renderPlans() {
   grid.innerHTML = siteConfig.membershipPlans
     .map(
       (plan) => `
-        <article class="plan-card">
+        <article class="plan-card ${plan.tierGlow ? `plan-card-${plan.tierGlow}` : ""}">
           <div>
             <span class="plan-badge ${plan.featured ? "plan-badge-best" : ""}">${escapeHtml(plan.badge)}</span>
             <h3>${escapeHtml(plan.name)}</h3>
@@ -522,6 +522,12 @@ function setActiveChapterIndicator(index, total) {
     el.classList.toggle("is-active", idx === clamped);
     el.classList.toggle("is-passed", idx < clamped);
   });
+
+  const activeDiscipline = siteConfig.disciplines[clamped];
+  const disciplinesEl = document.getElementById("disciplines");
+  if (activeDiscipline && disciplinesEl) {
+    disciplinesEl.style.setProperty("--active-discipline-accent", activeDiscipline.accent);
+  }
 
   centerActivePillSmoothly(clamped);
 }
