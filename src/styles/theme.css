@@ -770,7 +770,12 @@ h2 {
   background:
     radial-gradient(
       circle at 75% 40%,
-      color-mix(in srgb, var(--active-discipline-accent) 7%, transparent),
+      color-mix(in srgb, var(--active-discipline-accent) 12%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 22% 70%,
+      color-mix(in srgb, var(--active-discipline-accent) 4%, transparent),
       transparent 52%
     ),
     var(--bg-obsidian);
