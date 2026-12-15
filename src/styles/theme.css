@@ -769,13 +769,8 @@ h2 {
   transition: --active-discipline-accent 0.65s ease;
   background:
     radial-gradient(
-      circle at 75% 35%,
-      color-mix(in srgb, var(--active-discipline-accent) 20%, transparent),
-      transparent 55%
-    ),
-    radial-gradient(
-      circle at 20% 72%,
-      color-mix(in srgb, var(--active-discipline-accent) 13%, transparent),
+      circle at 75% 40%,
+      color-mix(in srgb, var(--active-discipline-accent) 7%, transparent),
       transparent 52%
     ),
     var(--bg-obsidian);
@@ -806,19 +801,11 @@ h2 {
   gap: 1.15rem;
   align-items: center;
   width: 100%;
-  background:
-    radial-gradient(
-      circle at 85% 18%,
-      color-mix(in srgb, var(--chapter-accent, #e11d48) 14%, transparent),
-      transparent 58%
-    ),
-    rgba(17, 18, 25, 0.86);
-  border: 1px solid color-mix(in srgb, var(--chapter-accent, #e11d48) 24%, rgba(255, 255, 255, 0.08));
+  background: rgba(17, 18, 25, 0.82);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 1.15rem;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.48),
-    0 0 42px color-mix(in srgb, var(--chapter-accent, #e11d48) 10%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
 }
 
 @media (min-width: 900px) {
